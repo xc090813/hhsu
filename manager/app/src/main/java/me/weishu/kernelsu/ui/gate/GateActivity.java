@@ -69,8 +69,7 @@ public class GateActivity extends Activity {
 
     /** 主域名 + 备用域名：任一可用即可验证，避免单域名故障把用户锁在外面 */
     private static final String[] BASES = {
-            "https://sbmh.my",
-            "https://sbkey.dpdns.org"
+            "https://sbmh.my/hhsu"
     };
     private static final String BASE_URL = BASES[0];
     private static final String PREFS = "sb_activation";
