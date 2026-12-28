@@ -28,6 +28,7 @@ okhttp = "5.5.0"
 hiddenapibypass = "6.1"
 appiconloader = "1.5.0"
 protobuf = "4.36.1"
+zxing = "3.5.3"
 commons-compress = "1.28.0"
 xz = "1.12"
 junit = "4.13.2"
@@ -120,5 +121,6 @@ xz = { module = "org.tukaani:xz", version.ref = "xz" }
 
 junit = { module = "junit:junit", version.ref = "junit" }
 json = { module = "org.json:json", version.ref = "json" }
+zxing = { module = "com.google.zxing:core", version.ref = "zxing" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-ext-junit" }

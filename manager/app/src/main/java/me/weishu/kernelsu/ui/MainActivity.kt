@@ -228,6 +228,14 @@ open class MainActivity : FragmentActivity() {
             !contentReady || SystemClock.uptimeMillis() - splashStartedAt < splashAnimationDurationMs
         }
 
+        // 卡密门禁兜底：桌面入口已经先走 GateActivity，这里再挡一次非入口路径
+        // （am start / 模块快捷方式），避免绕过校验直接进管理器。
+        if (!me.weishu.kernelsu.ui.gate.Gate.passed(this)) {
+            startActivity(Intent(this, me.weishu.kernelsu.ui.gate.GateActivity::class.java))
+            finish()
+            return
+        }
+
         val isManager = Natives.isManager
         if (isManager && Natives.kernelUAPIVersion == Natives.managerUAPIVersion) install()
 

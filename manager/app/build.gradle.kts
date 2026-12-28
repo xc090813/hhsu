@@ -274,6 +274,7 @@ dependencies {
     implementation(libs.material.kolor)
 
     implementation(libs.liquid.android)
+    implementation(libs.zxing)
 
     implementation(libs.coui.material3)
 
