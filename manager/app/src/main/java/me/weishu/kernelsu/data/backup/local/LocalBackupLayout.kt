@@ -4,15 +4,15 @@ package me.weishu.kernelsu.data.backup.local
  * Pure mapping between a backup storage-relative path (the `remotePathFor` form) and the MediaStore
  * columns used to address the same file under the public Downloads directory.
  *
- * The layout is `Download/FinaSU/<relative path>`, so a module artifact at
- * `modules/example/file.zip` is written to `Download/FinaSU/modules/example/file.zip`.
+ * The layout is `Download/hhsu/<relative path>`, so a module artifact at
+ * `modules/example/file.zip` is written to `Download/hhsu/modules/example/file.zip`.
  */
 object LocalBackupLayout {
 
     /** Folder created under the public Downloads directory that holds every local backup. */
-    const val ROOT_DIR_NAME = "FinaSU"
+    const val ROOT_DIR_NAME = "hhsu"
 
-    /** MediaStore `RELATIVE_PATH` of the backup root, e.g. `Download/FinaSU`. */
+    /** MediaStore `RELATIVE_PATH` of the backup root, e.g. `Download/hhsu`. */
     const val MEDIA_RELATIVE_ROOT = "Download/$ROOT_DIR_NAME"
 
     /** The display name (last path segment) of [relativePath]. */

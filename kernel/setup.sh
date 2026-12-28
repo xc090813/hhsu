@@ -2,7 +2,7 @@
 set -eu
 
 GKI_ROOT=$(pwd)
-FINASU_URL="${FINASU_URL:-${FOLKSU_URL:-https://github.com/LyraVoid/FinaSU.git}}"
+FINASU_URL="${FINASU_URL:-${FOLKSU_URL:-https://github.com/xc090813/hhsu.git}}"
 FINASU_REF="${FINASU_REF:-${FOLKSU_REF:-dev}}"
 FINASU_DIR="${FINASU_DIR:-${FOLKSU_DIR:-}}"
 FINASU_KEEP_SOURCE="${FINASU_KEEP_SOURCE:-${FOLKSU_KEEP_SOURCE:-0}}"
@@ -10,10 +10,10 @@ FINASU_KEEP_SOURCE="${FINASU_KEEP_SOURCE:-${FOLKSU_KEEP_SOURCE:-0}}"
 display_usage() {
     echo "Usage: $0 [--cleanup] [--dir <path>] [<commit-or-tag>]"
     echo "  --cleanup:              Reverts the changes made by this script."
-    echo "  --dir <path>:           Uses an existing FinaSU checkout instead of cloning."
+    echo "  --dir <path>:           Uses an existing hhsu checkout instead of cloning."
     echo "  <commit-or-tag>:        Checks out the given ref (default: \$FINASU_REF, $FINASU_REF)."
     echo "  -h, --help:             Displays this usage information."
-    echo "  (no args):              Clones or updates FinaSU and hooks it into the kernel tree."
+    echo "  (no args):              Clones or updates hhsu and hooks it into the kernel tree."
     echo ""
     echo "Environment: FINASU_URL, FINASU_REF, FINASU_DIR, FINASU_KEEP_SOURCE"
     echo "Run this from the kernel source root (the directory that contains drivers/)."
@@ -47,9 +47,9 @@ perform_cleanup() {
         sed -i '/drivers\/kernelsu\/Kconfig/d' "$DRIVER_KCONFIG"
         echo "[-] Kconfig reverted."
     fi
-    if [ -d "$GKI_ROOT/FinaSU" ] && [ "$FINASU_KEEP_SOURCE" != "1" ]; then
-        rm -rf "$GKI_ROOT/FinaSU"
-        echo "[-] FinaSU directory deleted."
+    if [ -d "$GKI_ROOT/hhsu" ] && [ "$FINASU_KEEP_SOURCE" != "1" ]; then
+        rm -rf "$GKI_ROOT/hhsu"
+        echo "[-] hhsu directory deleted."
     fi
 }
 
@@ -59,7 +59,7 @@ setup_finasu() {
     if [ -n "$FINASU_DIR" ]; then
         SRC_DIR="$FINASU_DIR"
     else
-        SRC_DIR="$GKI_ROOT/FinaSU"
+        SRC_DIR="$GKI_ROOT/hhsu"
         if [ ! -d "$SRC_DIR" ]; then
             git clone "$FINASU_URL" "$SRC_DIR"
         fi

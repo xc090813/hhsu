@@ -1,21 +1,21 @@
 <div align="center">
-<img src="logo.png" width="180" alt="FinaSU logo">
+<img src="logo.png" width="180" alt="hhsu logo">
 
-[![Latest Release](https://img.shields.io/github/v/release/LyraVoid/FinaSU?label=Release&logo=github)](https://github.com/LyraVoid/FinaSU/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-FinaSU-blue?logo=telegram)](https://t.me/FinaSU)
-[![License](https://img.shields.io/github/license/LyraVoid/FinaSU?logo=gnu)](/LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/LyraVoid/hhsu?label=Release&logo=github)](https://github.com/xc090813/hhsu/releases/latest)
+[![Telegram](https://img.shields.io/badge/Telegram-hhsu-blue?logo=telegram)](https://github.com/xc090813/hhsu)
+[![License](https://img.shields.io/github/license/LyraVoid/hhsu?logo=gnu)](/LICENSE)
 
 </div>
 
 **Language:** [English](./README.md) / [中文](./README_CN.md)
 
-FinaSU is a kernel-based root solution for Android, built on [KernelSU](https://github.com/tiann/KernelSU). It combines kernel-level `su` and root access management with a module system, a built-in Zygisk engine, SUSFS support, and a configurable modern manager.
+hhsu is a kernel-based root solution for Android, built on [KernelSU](https://github.com/tiann/KernelSU). It combines kernel-level `su` and root access management with a module system, a built-in Zygisk engine, SUSFS support, and a configurable modern manager.
 
 ---
 
 ## Overview
 
-FinaSU provides:
+hhsu provides:
 
 - Kernel-based `su` with whitelist-based root access management
 - A Magisk-like module system based on overlayfs and metamodules
@@ -47,7 +47,7 @@ FinaSU provides:
 
 ### KernelSU modules
 
-Standard KernelSU modules are managed from the manager. A single active metamodule can provide the mount backend, and FinaSU warns when an enabled metamodule may not be compatible with the built-in engine.
+Standard KernelSU modules are managed from the manager. A single active metamodule can provide the mount backend, and hhsu warns when an enabled metamodule may not be compatible with the built-in engine.
 
 ### FolkZygisk
 
@@ -55,7 +55,7 @@ FolkZygisk is a built-in Zygisk engine. The manager exposes its installation and
 
 ### Sui
 
-Sui is the built-in Shizuku API backend, for the apps that talk to Shizuku: they reach this extension instead of a separate Shizuku installation. The payload is built by this repository and embedded in ksud, so installation, enable and disable, and repair belong to FinaSU rather than to Sui's own installer, and `ksud` supervises the injected root and shell servers.
+Sui is the built-in Shizuku API backend, for the apps that talk to Shizuku: they reach this extension instead of a separate Shizuku installation. The payload is built by this repository and embedded in ksud, so installation, enable and disable, and repair belong to hhsu rather than to Sui's own installer, and `ksud` supervises the injected root and shell servers.
 
 The manager hosts the whole interface: the per-app Shizuku permission list, the default permission, the apps hidden from Sui, diagnostics, and the prompt for a real permission request, which is answered over the management channel. Sui's own management UI is not shipped.
 
@@ -87,7 +87,7 @@ English and Chinese are the reference languages. Only submit corrections for the
 
 ## Download and Installation
 
-1. Download the latest package from the [Releases page](https://github.com/LyraVoid/FinaSU/releases/latest).
+1. Download the latest package from the [Releases page](https://github.com/xc090813/hhsu/releases/latest).
 2. Install the manager on the device.
 3. Follow the in-app flow to install the kernel module, patch a boot image, or flash an AnyKernel3 package.
 
@@ -124,4 +124,4 @@ See [AGENTS.md](./AGENTS.md) for the per-component build and check commands.
 
 ## Community
 
-- Telegram: [@FinaSU](https://t.me/FinaSU)
+- Telegram: [hhsu](https://github.com/xc090813/hhsu)
