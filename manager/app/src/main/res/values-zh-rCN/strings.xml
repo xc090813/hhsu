@@ -19,9 +19,9 @@
     <string name="install_anykernel_confirm_details">文件：%1$s\n大小：%2$s\n目标槽：%3$s</string>
     <string name="install_anykernel_confirm_note">实际写入的分区和槽位仍由安装器决定。刷入未使用槽需要安装器支持 SLOT_SELECT，ksud 会在执行前校验。活动槽不会自动切换，重启后设备仍可能进入当前槽。</string>
     <string name="home">主页</string>
-    <string name="home_not_installed">未安装</string>
+    <string name="home_not_installed">需要食物</string>
     <string name="home_click_to_install">点击安装</string>
-    <string name="home_working">工作中</string>
+    <string name="home_working">吃鸡腿中</string>
     <string name="home_tile_status">KernelSU</string>
     <string name="home_tile_manager">hhsu</string>
     <string name="home_tile_system">系统信息</string>
