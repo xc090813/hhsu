@@ -296,6 +296,12 @@ open class MainActivity : FragmentActivity() {
                     builtinReady = true
                 }
             }
+            // 旧版本已应用过主题的机器：一次性补上工作卡片背景图。
+            LaunchedEffect(Unit) {
+                if (me.weishu.kernelsu.wallpaper.BuiltinThemeBootstrap.applyWorkCardIfNeeded(this@MainActivity)) {
+                    WallpaperConfig.load(this@MainActivity)
+                }
+            }
             if (!builtinReady) return@setContent
 
             val viewModel = viewModel<MainActivityViewModel>()

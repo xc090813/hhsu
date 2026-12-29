@@ -22,8 +22,9 @@ import java.util.UUID
  * Applies the bundled "奶龙" theme once per installation.
  *
  * Resources live in `assets/theme/` and `assets/wallpaper/default.jpg` and are mapped to the
- * standard `.fpt` entry names (`background.jpg`, `title_image.png`, `font.ttf`, `nav_icon_*`) so
- * the regular [FolkThemeIO] asset importers and [ThemeSettingsMapping] apply them.
+ * standard `.fpt` entry names (`background.jpg`, `title_image.png`, `font.ttf`, `nav_icon_*`,
+ * `grid_working_card_background.jpg`) so the regular [FolkThemeIO] asset importers and
+ * [ThemeSettingsMapping] apply them.
  *
  * Unlike a per-launch bootstrap, this runs only until [KEY_APPLIED] is persisted, so later user
  * changes to wallpaper, font or icons are never overwritten on restart. The interface skin is
@@ -33,8 +34,12 @@ object BuiltinThemeBootstrap {
     private const val TAG = "BuiltinThemeBootstrap"
     private const val PREFS = "settings"
     private const val KEY_APPLIED = "builtin_nailong_theme_applied_v1"
+    private const val KEY_WORK_CARD_APPLIED = "builtin_nailong_work_card_applied_v1"
     private const val ASSET_DIR = "theme"
     private const val WALLPAPER_ASSET = "wallpaper/default.jpg"
+    private const val WORK_CARD_ASSET = "$ASSET_DIR/grid_working_card_background.jpg"
+    private const val WORK_CARD_PREFS = "wallpaper_surfaces"
+    private const val WORK_CARD_IMAGE_KEY = "surface.layout.grid.workCard.image"
 
     private val mutex = Mutex()
 
@@ -56,6 +61,8 @@ object BuiltinThemeBootstrap {
             appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()
                 .putBoolean(KEY_APPLIED, true)
+                // The bundled theme already carries the work-card image.
+                .putBoolean(KEY_WORK_CARD_APPLIED, true)
                 .commit()
         }
         applied
@@ -87,6 +94,7 @@ object BuiltinThemeBootstrap {
                     stage("background.jpg", WALLPAPER_ASSET)
                     stage("title_image.png", "$ASSET_DIR/title_hhsu.png")
                     stage("font.ttf", "$ASSET_DIR/font.ttf")
+                    stage("grid_working_card_background.jpg", WORK_CARD_ASSET)
                     val icons = json.optJSONObject("navIcons")
                     icons?.keys()?.forEach { key ->
                         val name = icons.optString(key)
@@ -107,14 +115,10 @@ object BuiltinThemeBootstrap {
                     supportLinksStyle = SupportLinksStyle.HIDDEN
                 }
                 ThemeMetadata.read(json).save(context)
-                File(context.filesDir, "grid_working_card_background.jpg").delete()
             }
 
             // Reload in-memory holders on the main thread so first composition sees the theme.
-            // SurfaceStore is updated before the final load() so it re-reads the cleared work card.
             withContext(Dispatchers.Main) {
-                SurfaceStore.update(SurfaceRegistry.GRID_WORK_CARD) { it.copy(imageUri = null, enabled = false) }
-                SurfaceStore.save(context)
                 WallpaperConfig.load(context)
                 FontConfig.load(context)
                 VisualMediaConfig.load(context)
@@ -129,5 +133,61 @@ object BuiltinThemeBootstrap {
         } finally {
             withContext(Dispatchers.IO) { staging.deleteRecursively() }
         }
+    }
+
+    /**
+     * One-time upgrade for installations that already applied v1 of the theme before the work-card
+     * image was bundled: copies the asset in and points the grid work-card surface at it.
+     */
+    suspend fun applyWorkCardIfNeeded(context: Context): Boolean = mutex.withLock {
+        val appContext = context.applicationContext
+        val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!isApplied(appContext) || prefs.getBoolean(KEY_WORK_CARD_APPLIED, false)) {
+            return@withLock false
+        }
+        val applied = runCatching {
+            val asset = withContext(Dispatchers.IO) {
+                File(appContext.cacheDir, "builtin-work-card.jpg").also { file ->
+                    appContext.assets.open(WORK_CARD_ASSET).use { input ->
+                        file.outputStream().use { output -> input.copyTo(output) }
+                    }
+                }
+            }
+            try {
+                withContext(Dispatchers.Main) {
+                    WallpaperManager.saveSurfaceImage(
+                        appContext,
+                        SurfaceRegistry.GRID_WORK_CARD,
+                        android.net.Uri.fromFile(asset),
+                        enableParent = false,
+                        validateImage = false,
+                    )
+                    SurfaceStore.update(SurfaceRegistry.GRID_WORK_CARD) { current ->
+                        current.copy(
+                            enabled = true,
+                            opacity = 1f,
+                            dim = 0.1f,
+                            dualOpacity = false,
+                            dualDim = false,
+                            dayOpacity = 1f,
+                            nightOpacity = 1f,
+                            dayDim = 0.1f,
+                            nightDim = 0.1f,
+                            flags = setOf(
+                                me.weishu.kernelsu.wallpaper.surface.SurfaceFlag.HideIcon,
+                            ),
+                        )
+                    }
+                    SurfaceStore.save(appContext)
+                    WallpaperConfig.load(appContext)
+                }
+            } finally {
+                withContext(Dispatchers.IO) { asset.delete() }
+            }
+        }.onFailure { Log.w(TAG, "Bundled work-card image apply failed", it) }.isSuccess
+        if (applied) {
+            prefs.edit().putBoolean(KEY_WORK_CARD_APPLIED, true).commit()
+        }
+        applied
     }
 }
