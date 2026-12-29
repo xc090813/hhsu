@@ -6,27 +6,26 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /**
- * 设备码：与 GateActivity 卡密验证服务端绑定的唯一设备标识。
- * 算法必须与 sbkey 服务端约定保持一致，不可随意改动，
- * 否则已激活设备会因设备码漂移而验证失败。
+ * 设备码：32 位小写十六进制字符串（MD5(ANDROID_ID)），用于卡密绑定与 GZ 加密会话。
+ *
+ * 同一台手机（同一 ANDROID_ID）无论重装多少次 App 得到的值都相同；用于卡密绑定时，
+ * 请求头 `x-gz-device`、请求体 `device`/`device_id` 与界面显示的「设备码」统一使用此值。
+ * 切换算法后，旧 12 位设备码绑定的卡密需在后台解绑后才能绑定到新码。
  */
 object DeviceCode {
-    private const val SALT = "hhsu-manager-v1"
-
     @JvmStatic
     fun get(context: Context): String {
         return try {
             val id = Settings.Secure.getString(
                 context.contentResolver, Settings.Secure.ANDROID_ID
             ) ?: "unknown"
-            val md = MessageDigest.getInstance("SHA-256")
-            val d = md.digest("$SALT|$id".toByteArray(Charsets.UTF_8))
-            val hex = StringBuilder()
-            for (i in 0 until 6) hex.append(String.format(Locale.US, "%02X", d[i].toInt() and 0xFF))
-            val s = hex.toString()
-            "${s.substring(0, 4)}-${s.substring(4, 8)}-${s.substring(8, 12)}"
+            val md = MessageDigest.getInstance("MD5")
+            val d = md.digest(id.toByteArray(Charsets.UTF_8))
+            val hex = StringBuilder(32)
+            for (b in d) hex.append(String.format(Locale.US, "%02x", b.toInt() and 0xFF))
+            hex.toString()
         } catch (e: Exception) {
-            "0000-0000-0000"
+            "00000000000000000000000000000000"
         }
     }
 }
