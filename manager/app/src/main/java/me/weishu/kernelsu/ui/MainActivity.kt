@@ -267,6 +267,27 @@ open class MainActivity : FragmentActivity() {
         if (savedInstanceState == null) me.weishu.kernelsu.media.SoundEffectManager.playStartup(this)
 
         setContent {
+            // 首次进入主界面时先应用内置“奶龙”主题（只应用一次，默认 M3E 风格），
+            // 应用完成前保持启动页遮罩，避免先闪默认界面再切换。
+            var builtinReady by remember {
+                mutableStateOf(me.weishu.kernelsu.wallpaper.BuiltinThemeBootstrap.isApplied(this@MainActivity))
+            }
+            LaunchedEffect(Unit) {
+                if (!builtinReady) {
+                    val applied = me.weishu.kernelsu.wallpaper.BuiltinThemeBootstrap.applyIfNeeded(this@MainActivity)
+                    if (applied) {
+                        WallpaperConfig.load(this@MainActivity)
+                        FontConfig.load(this@MainActivity)
+                        me.weishu.kernelsu.media.VisualMediaConfig.load(this@MainActivity)
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                            recreate()
+                        }
+                    }
+                    builtinReady = true
+                }
+            }
+            if (!builtinReady) return@setContent
+
             val viewModel = viewModel<MainActivityViewModel>()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val appSettings = uiState.appSettings
