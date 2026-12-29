@@ -301,6 +301,13 @@ open class MainActivity : FragmentActivity() {
                 if (me.weishu.kernelsu.wallpaper.BuiltinThemeBootstrap.applyWorkCardIfNeeded(this@MainActivity)) {
                     WallpaperConfig.load(this@MainActivity)
                 }
+                if (me.weishu.kernelsu.wallpaper.BuiltinThemeBootstrap.applyCleanDefaultsIfNeeded(this@MainActivity)) {
+                    FontConfig.load(this@MainActivity)
+                    // Android 13 及以下需要手动重建以应用回跟随系统语言；Android 14+ 由系统 LocaleManager 处理
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                        recreate()
+                    }
+                }
             }
             if (!builtinReady) return@setContent
 

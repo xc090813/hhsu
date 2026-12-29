@@ -35,6 +35,7 @@ object BuiltinThemeBootstrap {
     private const val PREFS = "settings"
     private const val KEY_APPLIED = "builtin_nailong_theme_applied_v1"
     private const val KEY_WORK_CARD_APPLIED = "builtin_nailong_work_card_applied_v1"
+    private const val KEY_CLEANUP_APPLIED = "builtin_nailong_cleanup_v2"
     private const val ASSET_DIR = "theme"
     private const val WALLPAPER_ASSET = "wallpaper/default.jpg"
     private const val WORK_CARD_ASSET = "$ASSET_DIR/grid_working_card_background.jpg"
@@ -125,11 +126,8 @@ object BuiltinThemeBootstrap {
                 BottomBarIconConfig.notifyChanged()
             }
 
-            // Language goes last: Android 13+ may recreate the activity when locale changes.
-            val tags = json.optString("appLanguage", "")
-            withContext(Dispatchers.Main) {
-                ThemeLanguage.setTags(context, tags)
-            }
+            // 默认使用系统字体、跟随系统语言，并隐藏首页内核完整版本与钩子类型。
+            applyCleanDefaults(context)
         } finally {
             withContext(Dispatchers.IO) { staging.deleteRecursively() }
         }
@@ -189,5 +187,32 @@ object BuiltinThemeBootstrap {
             prefs.edit().putBoolean(KEY_WORK_CARD_APPLIED, true).commit()
         }
         applied
+    }
+
+    /**
+     * One-time cleanup: system font, follow-system language (no more "喵"), and hide the
+     * full kernel version and hook type rows on the home info card.
+     */
+    suspend fun applyCleanDefaultsIfNeeded(context: Context): Boolean = mutex.withLock {
+        val appContext = context.applicationContext
+        if (appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_CLEANUP_APPLIED, false)) {
+            return@withLock false
+        }
+        applyCleanDefaults(appContext)
+        true
+    }
+
+    private fun applyCleanDefaults(context: Context) {
+        val settings = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (settings.getBoolean(KEY_CLEANUP_APPLIED, false)) return
+        FontConfig.setFontMode(context, me.weishu.kernelsu.ui.theme.FontMode.SYSTEM_DEFAULT)
+        settings.edit()
+            .putBoolean("hide_home_kernel_full_version", true)
+            .putBoolean("hide_home_hook_type", true)
+            .putBoolean(KEY_CLEANUP_APPLIED, true)
+            .commit()
+        // 最后恢复跟随系统语言（Android 13+ 会由系统重建界面）
+        ThemeLanguage.setTags(context, "")
     }
 }
