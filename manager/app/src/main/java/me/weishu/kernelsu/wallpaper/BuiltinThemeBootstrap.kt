@@ -27,7 +27,7 @@ import java.util.UUID
  *
  * Unlike a per-launch bootstrap, this runs only until [KEY_APPLIED] is persisted, so later user
  * changes to wallpaper, font or icons are never overwritten on restart. The interface skin is
- * pinned to M3E ([UiSkin.MATERIAL]).
+ * pinned to COUI ([UiSkin.COUI], the second option in the style picker).
  */
 object BuiltinThemeBootstrap {
     private const val TAG = "BuiltinThemeBootstrap"
@@ -71,7 +71,7 @@ object BuiltinThemeBootstrap {
             val json = withContext(Dispatchers.IO) {
                 context.assets.open("$ASSET_DIR/theme.json").bufferedReader(Charsets.UTF_8).use { reader ->
                     JSONObject(reader.readText())
-                }.also { it.put(ThemeSettingsMapping.KEY_UI_STYLE, ThemeSettingsMapping.UI_STYLE_MATERIAL) }
+                }.also { it.put(ThemeSettingsMapping.KEY_UI_STYLE, ThemeSettingsMapping.UI_STYLE_NATIVE) }
             }
             val files = withContext(Dispatchers.IO) {
                 linkedMapOf<String, File>().apply {
@@ -103,7 +103,7 @@ object BuiltinThemeBootstrap {
                 ThemeSettingsMapping.applyColors(json)
                 ThemeSettingsMapping.applyInterface(json)
                 SettingsRepositoryImpl().apply {
-                    uiSkin = UiSkin.MATERIAL
+                    uiSkin = UiSkin.COUI
                     supportLinksStyle = SupportLinksStyle.HIDDEN
                 }
                 ThemeMetadata.read(json).save(context)

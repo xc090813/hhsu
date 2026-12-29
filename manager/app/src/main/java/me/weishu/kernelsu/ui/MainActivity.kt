@@ -253,6 +253,16 @@ open class MainActivity : FragmentActivity() {
 
         WallpaperConfig.load(this)
         FontConfig.load(this)
+        // 首次启动（含从旧默认皮肤升级）直接固定为 COUI 并标记引导已完成，不再弹选风格弹窗。
+        getSharedPreferences("settings", Context.MODE_PRIVATE).let { prefs ->
+            if (!prefs.getBoolean("coui_default_v1_done", false)) {
+                prefs.edit()
+                    .putString("ui_skin", UiSkin.COUI)
+                    .putBoolean("first_run_guide_done", true)
+                    .putBoolean("coui_default_v1_done", true)
+                    .commit()
+            }
+        }
         ProfileConfig.load(this)
         // Activity recreation must not overwrite a slider edit still waiting for its debounce.
         me.weishu.kernelsu.modulebanner.ModuleBannerConfig.loadOnce()
@@ -343,7 +353,7 @@ open class MainActivity : FragmentActivity() {
 
             val prefs = remember { ksuApp.getSharedPreferences("settings", Context.MODE_PRIVATE) }
             var guidePage by rememberSaveable {
-                mutableStateOf(if (prefs.getBoolean("first_run_guide_done", false)) null else SkinPickerPage)
+                mutableStateOf<Int?>(null)
             }
             CompositionLocalProvider(
                 LocalUriHandler provides object : UriHandler {
