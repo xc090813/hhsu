@@ -22,7 +22,9 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -201,6 +203,19 @@ fun SettingPagerMaterial(
                         }
                     )
                 )
+            }
+
+            Card(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(text = "公告", style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "面具重要作者：老资历t0小尘 防查圈公认t0\nUI制作者：最帅的男人包喊\n指挥官：灰灰",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(8.dp))

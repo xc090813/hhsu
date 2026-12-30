@@ -163,6 +163,22 @@ fun SettingPagerCoui(
                 )
             }
 
+            CouiCard(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "公告",
+                        style = rememberCouiTextStyle(CouiTextKind.ItemTitle),
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "面具重要作者：老资历t0小尘 防查圈公认t0\nUI制作者：最帅的男人包喊\n指挥官：灰灰",
+                        style = rememberCouiTextStyle(CouiTextKind.ItemSummary),
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             Spacer(modifier = Modifier.height(bottomInnerPadding))
         }
