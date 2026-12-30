@@ -146,48 +146,6 @@ fun SettingPagerCoui(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 13.dp),
             )
 
-            SegmentedColumn(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
-                couiDividerStartIndent = settingsDividerStartIndent,
-                content = listOf(
-                    {
-                        SegmentedListItem(
-                            onClick = actions.onOpenGallery,
-                            headlineContent = { Text(stringResource(id = R.string.settings_wallpaper_gallery)) },
-                            leadingContent = { Icon(CouiIconMapping.photo, null) },
-                            trailingContent = { ManagerNextIcon() },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = { uriHandler.openUri(BUG_FEEDBACK_URL) },
-                            headlineContent = { Text(stringResource(id = R.string.settings_bug_feedback)) },
-                            leadingContent = { Icon(Icons.Filled.BugReport, null) },
-                            trailingContent = { ManagerNextIcon() },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = { showDisclaimerDialog.value = true },
-                            headlineContent = { Text(stringResource(id = R.string.settings_disclaimer)) },
-                            leadingContent = { Icon(CouiIconMapping.shieldCheck, null) },
-                            trailingContent = { ManagerNextIcon() },
-                        )
-                    },
-                    {
-                        SendLogListItem(snackBarHost)
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = actions.onOpenAbout,
-                            headlineContent = { Text(stringResource(id = R.string.about)) },
-                            leadingContent = { Icon(CouiIconMapping.infoOutlined, null) },
-                            trailingContent = { ManagerNextIcon() },
-                        )
-                    }
-                )
-            )
-
             if (uiState.isLkmMode) {
                 SegmentedColumn(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
