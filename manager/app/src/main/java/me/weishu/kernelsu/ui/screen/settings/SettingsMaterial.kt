@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.material.ExpressiveScaffold
 import me.weishu.kernelsu.ui.component.material.FolkIconButton
@@ -208,12 +209,17 @@ fun SettingPagerMaterial(
             Card(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "公告", style = MaterialTheme.typography.titleMedium)
-                    Spacer(modifier = Modifier.height(8.dp))
+                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+                    Text(
+                        text = "公告",
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        ),
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "面具重要作者：老资历t0小尘 防查圈公认t0\nUI制作者：最帅的男人包喊\n指挥官：灰灰",
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleMedium.copy(lineHeight = 30.sp),
                     )
                 }
             }

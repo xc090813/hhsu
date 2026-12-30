@@ -31,9 +31,11 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.itos.coui.effect.couiButtonFeedback
 import com.itos.coui.icons.CouiIcons
 import com.itos.coui.layout.CouiPageDefaults
@@ -166,15 +168,21 @@ fun SettingPagerCoui(
             CouiCard(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
                     Text(
                         text = "公告",
-                        style = rememberCouiTextStyle(CouiTextKind.ItemTitle),
+                        style = rememberCouiTextStyle(CouiTextKind.ItemTitle).copy(
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "面具重要作者：老资历t0小尘 防查圈公认t0\nUI制作者：最帅的男人包喊\n指挥官：灰灰",
-                        style = rememberCouiTextStyle(CouiTextKind.ItemSummary),
+                        style = rememberCouiTextStyle(CouiTextKind.ItemSummary).copy(
+                            fontSize = 18.sp,
+                            lineHeight = 30.sp,
+                        ),
                     )
                 }
             }
